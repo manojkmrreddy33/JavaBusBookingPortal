@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Ticket | Bus Booking System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f7fc;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        .navbar{
+            background:#198754;
+        }
+
+        .navbar-brand,
+        .nav-link{
+            color:white !important;
+            font-weight:bold;
+        }
+
+        .booking-card{
+            background:white;
+            border-radius:15px;
+            padding:30px;
+            margin-top:40px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.15);
+        }
+
+        h2{
+            color:#198754;
+            text-align:center;
+            margin-bottom:25px;
+            font-weight:bold;
+        }
+
+        .btn-book{
+            width:100%;
+            height:45px;
+            font-size:18px;
+        }
+
+        footer{
+            margin-top:50px;
+            background:#212529;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }			.navbar{
+			    padding:15px 0;
+			}
+
+			.navbar-brand{
+			    letter-spacing:1px;
+			}
+
+			.nav-link{
+			    color:white !important;
+			    font-weight:600;
+			}
+
+			.btn-light{
+			    transition:0.3s;
+			}
+
+			.btn-light:hover{
+			    transform:translateY(-2px);
+			    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+			}
+
+			.sticky-top{
+			    z-index:1000;
+			}
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow sticky-top" style="background:linear-gradient(90deg,#0d6e4d,#198754);">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="/user/dashboard">
+            🚌 Bus Booking
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+
+            <span class="text-white me-4 fw-semibold">
+
+                👋 Welcome,
+                <span th:text="${session.userName}"></span>
+
+            </span>
+
+			<a href="/user/logout"
+			   class="btn btn-danger rounded-pill px-4 fw-bold">
+			    🚪 Logout
+			</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Booking Form -->
+
+<div class="container">
+
+    <div class="booking-card">
+
+        <h2>🎫 Book Your Ticket</h2>
+
+        <!-- Error Message -->
+
+        <div th:if="${error}" class="alert alert-danger">
+
+            <span th:text="${error}"></span>
+
+        </div>
+
+        <form action="/booking/book" method="post">
+
+            <div class="row">
+
+                
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Bus ID</label>
+
+                    <input
+                            type="number"
+                            id="busId"
+                            class="form-control"
+                            name="busId"
+                            placeholder="Select Bus Below"
+                            readonly
+                            required>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Number of Seats</label>
+
+                    <input
+                            type="number"
+                            id="seats"
+                            class="form-control"
+                            name="seats"
+                            min="1"
+                            placeholder="Enter Seats"
+                            required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Total Amount (₹)</label>
+
+                    <input
+                            type="number"
+                            id="amount"
+                            class="form-control"
+                            name="amount"
+                            readonly
+                            required>
+
+                </div>
+
+            </div>
+
+            <button
+                    type="submit"
+                    class="btn btn-success btn-book">
+
+                ✅ Confirm Booking
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Available Buses -->
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>Available Buses</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-success">
+
+                <tr>
+
+                    
+                    <th>Bus Number</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Seats</th>
+                    <th>Fare</th>
+                    <th>Select</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="bus : ${busList}">
+
+                    <td th:text="${bus.id}"></td>
+
+                    <td th:text="${bus.busNumber}"></td>
+
+                    <td th:text="${bus.source}"></td>
+
+                    <td th:text="${bus.destination}"></td>
+
+                    <td th:text="${bus.departureTime}"></td>
+
+                    <td th:text="${bus.arrivalTime}"></td>
+
+                    <td th:text="${bus.availableSeats}"></td>
+
+                    <td>₹<span th:text="${bus.fare}"></span></td>
+
+                    <td>
+
+                        <button
+                                type="button"
+                                class="btn btn-primary btn-sm"
+                                th:attr="onclick='selectBus(' + ${bus.id} + ',' + ${bus.fare} + ')'">
+
+                            Select
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(busList)}">
+
+                    <td colspan="9" class="text-center text-danger">
+
+                        No buses available
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    <h5>Bus Booking Management System</h5>
+
+    <p>Book your journey safely and comfortably.</p>
+
+</footer>
+
+<script>
+
+    let fare = 0;
+
+    function selectBus(busId, busFare){
+
+        document.getElementById("busId").value = busId;
+
+        fare = busFare;
+
+        calculateAmount();
+    }
+
+    function calculateAmount(){
+
+        let seats =
+            parseInt(document.getElementById("seats").value) || 0;
+
+        document.getElementById("amount").value =
+            seats * fare;
+
+    }
+
+    document.getElementById("seats")
+            .addEventListener("input", calculateAmount);
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f5f7fa;
+        }
+
+        .navbar{
+            background:#0d6efd;
+        }
+
+        .navbar-brand,
+        .nav-link{
+            color:white !important;
+            font-weight:bold;
+        }
+
+        .hero{
+            height:90vh;
+            background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+            url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1600");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            color:white;
+        }
+
+        .hero h1{
+            font-size:60px;
+            font-weight:bold;
+        }
+
+        .hero p{
+            font-size:22px;
+        }
+
+        .btn-custom{
+            padding:12px 30px;
+            font-size:18px;
+            margin:10px;
+        }
+
+        .feature-card{
+            transition:.3s;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-8px);
+        }
+
+        footer{
+            background:#212529;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">🚌 Bus Booking</a>
+
+        <button class="navbar-toggler bg-white"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            ☰
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/user/login">User Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/login">Admin Login</a>
+                </li>
+
+               
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div>
+
+        <h1>Welcome to Bus Booking System</h1>
+
+        <p>
+            Book your tickets quickly and travel comfortably.
+        </p>
+
+        <a href="/user/login" class="btn btn-warning btn-custom">
+            Book Ticket
+        </a>
+
+        <a href="/register" class="btn btn-success btn-custom">
+            Create Account
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Features -->
+
+<div class="container mt-5 mb-5">
+
+    <div class="text-center mb-5">
+
+        <h2>Our Features</h2>
+
+        <p>Easy • Secure • Fast</p>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card feature-card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>🎫</h3>
+
+                    <h4>Easy Booking</h4>
+
+                    <p>
+                        Book bus tickets within seconds with our simple interface.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card feature-card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>🚌</h3>
+
+                    <h4>Multiple Routes</h4>
+
+                    <p>
+                        Travel across cities with various available buses.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card feature-card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>🔒</h3>
+
+                    <h4>Secure System</h4>
+
+                    <p>
+                        Safe login and booking experience for every passenger.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Services -->
+
+<div class="container mb-5">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800"
+                 class="img-fluid rounded shadow">
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2 class="mt-4">
+                Why Choose Us?
+            </h2>
+
+            <ul class="list-group">
+
+                <li class="list-group-item">
+                    ✔ Instant Ticket Booking
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Secure User Login
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Fast Bus Search
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Admin Management
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Easy Seat Booking
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    <h5>Bus Booking Management System</h5>
+
+    <p>
+        © 2026 All Rights Reserved
+    </p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
