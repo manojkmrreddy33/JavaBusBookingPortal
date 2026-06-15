@@ -66,10 +66,7 @@ public class BookingService {
     // Get Bookings By User ID
     // ==========================
 
-    public List<Booking> getBookingsByUserId(int userId) {
-        return bookingDAO.getBookingsByUserId(userId);
-    }
-
+   
     // ==========================
     // Delete Booking
     // ==========================
